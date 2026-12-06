@@ -21,6 +21,9 @@ func ApplyGradSGD[T core.Numeric](l *Layer, dW *core.Tensor[T], lr float64) erro
 	if l != nil && l.Exec.Backend == core.BackendVulkan && wholeBackend(l, core.BackendVulkan) {
 		return core.VulkanApplySGD(l, dW, lr)
 	}
+	if l != nil && l.Exec.Backend == core.BackendOpenCL && wholeBackend(l, core.BackendOpenCL) {
+		return core.OpenCLApplySGD(l, dW, lr)
+	}
 	if l == nil {
 		return fmt.Errorf("parallel: ApplyGradSGD nil")
 	}

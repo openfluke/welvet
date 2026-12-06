@@ -24,6 +24,8 @@ func FromCoreBackend(b core.Backend) string {
 		return BackendROCm
 	case core.BackendVulkan:
 		return BackendVulkan
+	case core.BackendOpenCL:
+		return BackendOpenCL
 	case core.BackendQNN:
 		return "qnn"
 	case core.BackendMLX:

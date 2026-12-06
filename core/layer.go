@@ -128,13 +128,14 @@ const (
 	BackendCPUTiled  Backend = 0
 	BackendSIMD      Backend = 1
 	BackendWebGPU    Backend = 2
-	BackendNativeCPU Backend = 3 // welvet.cpp via C ABI (nativecpp)
-	BackendMetal     Backend = 5 // independent welvet.metal session dispatcher
-	BackendCuda      Backend = 6 // independent welvet.cuda session dispatcher
-	BackendRocm      Backend = 7 // independent welvet.rocm session dispatcher
-	BackendVulkan    Backend = 8 // independent welvet.vulkan session dispatcher
-	BackendQNN       Backend = 4 // welvet.qnn Hexagon NPU via C ABI (nativeqnn)
-	BackendMLX       Backend = 9 // welvet.mlx Apple MLX GPU via C ABI (nativemlx)
+	BackendNativeCPU Backend = 3  // welvet.cpp via C ABI (nativecpp)
+	BackendMetal     Backend = 5  // independent welvet.metal session dispatcher
+	BackendCuda      Backend = 6  // independent welvet.cuda session dispatcher
+	BackendRocm      Backend = 7  // independent welvet.rocm session dispatcher
+	BackendVulkan    Backend = 8  // independent welvet.vulkan session dispatcher
+	BackendQNN       Backend = 4  // welvet.qnn Hexagon NPU via C ABI (nativeqnn)
+	BackendMLX       Backend = 9  // welvet.mlx Apple MLX GPU via C ABI (nativemlx)
+	BackendOpenCL    Backend = 10 // independent welvet.opencl GPU session dispatcher
 )
 
 func (b Backend) String() string {
@@ -159,6 +160,8 @@ func (b Backend) String() string {
 		return "qnn"
 	case BackendMLX:
 		return "mlx"
+	case BackendOpenCL:
+		return "opencl"
 	default:
 		return fmt.Sprintf("Backend(%d)", int(b))
 	}

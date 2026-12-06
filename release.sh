@@ -165,7 +165,12 @@ Pure Go AI engine — scorecard **@EARNED@/100** → **@VERSION@**.
 go get github.com/openfluke/welvet@@VERSION@
 ```
 
-### What's new in v1.7.4
+### What's new in v1.8.0
+- **OpenCL GPU integration** through `nativeopencl`: explicit model sessions and opt-in JSON/Exec.Backend routing, with no CPU fallback.
+- Bundled **welvet.opencl 0.79** (model ABI **1**) for Linux x86_64 and Android x86/x86_64/arm64-v8a. Android OpenCL needs an accessible vendor GPU driver.
+- `-tags welvet_opencl` disables the linked CPU sibling binding.
+
+### From v1.7.4
 - Patch: root `doc.go` (`package welvet`) with keyword-rich docs so [pkg.go.dev](https://pkg.go.dev/github.com/openfluke/welvet) indexes the module for AI engine / neural network / quantization / GPU·NPU search
 - Go engine board remains **100/100**
 - Independent pins unchanged: **welvet.cpp 0.67**, **welvet.qnn 1.1.0**, **welvet.metal 0.71**, **welvet.mlx 1.0.0**, **welvet.cuda 0.79**, **welvet.rocm 0.79**, **welvet.vulkan 0.79.1**
@@ -211,8 +216,8 @@ go get github.com/openfluke/welvet@@VERSION@
 
 ### Platform selection
 - Existing Go CPU / SIMD / WebGPU / NativeCPU / QNN / Metal / MLX / CUDA / ROCm / Vulkan behavior is preserved for ordinary builds
-- MLX, Vulkan, ROCm, CUDA and Metal are optional: installing Go Welvet does not require those GPUs
-- Library resolution and supported model limits: see `native/mlx/README.md`, `native/vulkan/README.md`, `native/rocm/README.md`, `native/cuda/README.md` and `native/metal/README.md`
+- OpenCL, MLX, Vulkan, ROCm, CUDA and Metal are optional: installing Go Welvet does not require those GPUs
+- Library resolution and supported model limits: see `native/opencl/README.md`, `native/mlx/README.md`, `native/vulkan/README.md`, `native/rocm/README.md`, `native/cuda/README.md` and `native/metal/README.md`
 
 ### Related
 - Docs: https://pkg.go.dev/github.com/openfluke/welvet
@@ -222,6 +227,7 @@ go get github.com/openfluke/welvet@@VERSION@
 - NVIDIA CUDA: https://github.com/openfluke/welvet.cuda
 - AMD ROCm: https://github.com/openfluke/welvet.rocm
 - Vulkan: https://github.com/openfluke/welvet.vulkan
+- OpenCL: https://github.com/openfluke/welvet.opencl
 - Hexagon HTP: https://github.com/openfluke/welvet.qnn
 - Validation: https://github.com/openfluke/w2a
 - Site: https://openfluke.com

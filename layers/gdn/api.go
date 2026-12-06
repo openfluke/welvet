@@ -203,6 +203,9 @@ func Forward[T core.Numeric](l *Layer, input *core.Tensor[T]) (pre, post *core.T
 	if l != nil && l.Exec.Backend == core.BackendVulkan {
 		return core.VulkanForward(l, input)
 	}
+	if l != nil && l.Exec.Backend == core.BackendOpenCL {
+		return core.OpenCLForward(l, input)
+	}
 	if l == nil || input == nil {
 		return nil, nil, fmt.Errorf("gdn: nil")
 	}
@@ -251,10 +254,13 @@ func forwardHost[T core.Numeric](l *Layer, input *core.Tensor[T]) (pre, post *co
 	return pre, post, nil
 }
 
-// PermutationOK — Float32 + FormatNone/BinaryPacked × CPU/SIMD/WebGPU.
+// PermutationOK — Float32 only; OpenCL requires FormatNone.
 func PermutationOK(dt core.DType, format quant.Format, backend core.Backend) bool {
 	if dt != core.DTypeFloat32 {
 		return false
+	}
+	if backend == core.BackendOpenCL {
+		return format == quant.FormatNone
 	}
 	if format != quant.FormatNone && format != quant.FormatBinaryPacked {
 		return false

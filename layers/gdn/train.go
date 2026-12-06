@@ -549,6 +549,9 @@ func Backward[T core.Numeric](l *Layer, gradOut, input, pre *core.Tensor[T]) (gr
 	if l != nil && l.Exec.Backend == core.BackendVulkan {
 		return core.VulkanBackward(l, gradOut, input)
 	}
+	if l != nil && l.Exec.Backend == core.BackendOpenCL {
+		return core.OpenCLBackward(l, gradOut, input)
+	}
 	if l == nil {
 		return nil, nil, fmt.Errorf("gdn: Backward nil")
 	}
@@ -657,6 +660,9 @@ func ApplyGradSGD[T core.Numeric](l *Layer, dW *core.Tensor[T], lr float64) erro
 	}
 	if l != nil && l.Exec.Backend == core.BackendVulkan {
 		return core.VulkanApplySGD(l, dW, lr)
+	}
+	if l != nil && l.Exec.Backend == core.BackendOpenCL {
+		return core.OpenCLApplySGD(l, dW, lr)
 	}
 	if l == nil || dW == nil {
 		return fmt.Errorf("gdn: ApplyGradSGD nil")

@@ -2,13 +2,14 @@
 
 | Component | Tag now | Role |
 |-----------|---------|------|
-| **welvet** (Go) | **v1.7.4** | Engine + `nativecpp` / `nativeqnn` / `nativemetal` / `nativecuda` / `nativerocm` / `nativevulkan` / `nativemlx` bindings · scorecard **100/100** |
+| **welvet** (Go) | **v1.8.0** (next release target) | Engine + `nativecpp` / `nativeqnn` / `nativemetal` / `nativecuda` / `nativerocm` / `nativevulkan` / `nativemlx` / `nativeopencl` bindings · scorecard **100/100** |
 | **welvet.cpp** | **0.67** | CPU + C ABI — **same 100-pt board as Go**; `0.{round(earned)}` until 1.0 |
 | **welvet.metal** | **0.71**, ABI **1** | Independent Apple Metal backend; `@autoreleasepool` OOM drain (+ 0.70 Mesh* / 0.69 View) |
 | **welvet.mlx** | **1.0.0** | Independent Apple MLX forward-only GPU backend (libmlx / Metal; no CPU fallback) |
 | **welvet.cuda** | **0.79**, ABI **1** | Independent NVIDIA CUDA backend; train modes through StepTweenSplitSparse |
 | **welvet.rocm** | **0.79**, ABI **1** | Independent AMD ROCm / HIP backend; same train ladder as cuda (**GPU compute untested** on Polaris/Picasso hosts) |
 | **welvet.vulkan** | **0.79.1**, ABI **1** | Independent Vulkan compute backend; train ladder through StepTweenSplitSparse (Linux x86_64 + Android arm64/x86_64) |
+| **welvet.opencl** | **0.79**, ABI **1** | Independent GPU-only OpenCL backend (Linux x86_64 + Android x86/x86_64/arm64-v8a) |
 | **welvet.qnn** | **1.1.0** | Qualcomm Hexagon HTP (Windows ARM64 + Android arm64; sibling; not on Go/cpp engine boards) |
 
 ## welvet.cpp vs Go
@@ -124,7 +125,15 @@ package docs so pkg.go.dev indexes the module path
 GPU acceleration searches (alongside subpackages like `weights`). Engine board
 stays **100/100**; no API or native pin changes.
 
+## Go v1.7.4 → v1.8.0
+
+**v1.8.0** is a minor: optional GPU-only OpenCL through `nativeopencl`. Use explicit
+model sessions or `BackendOpenCL` with `runtime/accel` and execution placement.
+Engine pin: **welvet.opencl 0.79**, model-session ABI **1**. The Linux and Android
+libraries, deployment and device limitations are documented in
+[native/opencl](native/opencl/README.md). The engine board and other pins are unchanged.
+
 This is the release target prepared in the working tree. Updating these files
 does not create a Git tag, push commits, publish a GitHub release or make
-`go get ...@v1.7.4` available. `release.sh` reads the README version when a
+`go get ...@v1.8.0` available. `release.sh` reads the README version when a
 separate publication is requested.

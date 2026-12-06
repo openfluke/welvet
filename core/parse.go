@@ -75,10 +75,12 @@ func ParseBackend(s string) Backend {
 		return BackendQNN
 	case "mlx", "apple-mlx", "9":
 		return BackendMLX
+	case "opencl", "open-cl", "open_cl", "10":
+		return BackendOpenCL
 	default:
 		if n, err := strconv.Atoi(strings.TrimSpace(s)); err == nil {
 			switch Backend(n) {
-			case BackendCPUTiled, BackendSIMD, BackendWebGPU, BackendNativeCPU, BackendQNN, BackendMetal, BackendCuda, BackendRocm, BackendVulkan, BackendMLX:
+			case BackendCPUTiled, BackendSIMD, BackendWebGPU, BackendNativeCPU, BackendQNN, BackendMetal, BackendCuda, BackendRocm, BackendVulkan, BackendMLX, BackendOpenCL:
 				return Backend(n)
 			}
 		}

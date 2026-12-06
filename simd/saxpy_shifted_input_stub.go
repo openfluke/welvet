@@ -2,33 +2,25 @@
 
 package simd
 
+import "unsafe"
+
 func saxpyI8ShiftedInputGradAccSimd(gradIn *int32, weights *int8, gradOut int32, n int) {
 	if gradIn == nil || weights == nil || n <= 0 {
 		return
 	}
-	gi := make([]int32, n)
-	copy(gi, (*gradIn)[:n:n])
-	w := (*weights)[:n:n]
-	saxpyI8ShiftedInputGradAccGo(gi, w, 0, gradOut, n)
-	copy((*gradIn)[:n], gi)
+	saxpyI8ShiftedInputGradAccGo(unsafe.Slice(gradIn, n), unsafe.Slice(weights, n), 0, gradOut, n)
 }
 
 func saxpyU8ScaleI32AccSimd(gradW *int32, input *uint8, scale int32, n int) {
 	if gradW == nil || input == nil || n <= 0 {
 		return
 	}
-	gw := (*gradW)[:n:n]
-	in := (*input)[:n:n]
-	saxpyU8ScaleI32AccGo(gw, 0, in, scale, n)
+	saxpyU8ScaleI32AccGo(unsafe.Slice(gradW, n), 0, unsafe.Slice(input, n), scale, n)
 }
 
 func saxpyU8ShiftedInputGradAccSimd(gradIn *int32, weights *uint8, gradOut int32, n int) {
 	if gradIn == nil || weights == nil || n <= 0 {
 		return
 	}
-	gi := make([]int32, n)
-	copy(gi, (*gradIn)[:n:n])
-	w := (*weights)[:n:n]
-	saxpyU8ShiftedInputGradAccGo(gi, w, 0, gradOut, n)
-	copy((*gradIn)[:n], gi)
+	saxpyU8ShiftedInputGradAccGo(unsafe.Slice(gradIn, n), unsafe.Slice(weights, n), 0, gradOut, n)
 }

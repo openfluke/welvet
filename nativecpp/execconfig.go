@@ -13,6 +13,7 @@ const (
 	BackendCUDA      = "cuda"
 	BackendROCm      = "rocm"
 	BackendVulkan    = "vulkan"
+	BackendOpenCL    = "opencl"
 	BackendMetal     = "metal"
 	BackendNPU       = "npu"
 )
@@ -24,8 +25,8 @@ type ExecConfig struct {
 }
 
 type VolumeBackend struct {
-	Backend string                    `json:"backend,omitempty"`
-	Sectors map[string]SectorBackend  `json:"sectors,omitempty"`
+	Backend string                   `json:"backend,omitempty"`
+	Sectors map[string]SectorBackend `json:"sectors,omitempty"`
 }
 
 type SectorBackend struct {
