@@ -6,7 +6,7 @@
 // quantization (including k-quants), and multi-backend hardware execution:
 //
 //   - CPU: Portable tiled Go, Plan 9 SIMD, and NativeCPU (welvet.cpp)
-//   - GPU: NVIDIA CUDA, AMD ROCm/HIP, Apple Metal, Apple MLX, Vulkan, and WebGPU
+//   - GPU: NVIDIA CUDA, AMD ROCm/HIP, Apple Metal, Apple MLX, Vulkan, OpenCL, and WebGPU
 //   - NPU: Qualcomm Hexagon HTP (QNN)
 //
 // # Core Subpackages

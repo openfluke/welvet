@@ -19,7 +19,7 @@ func requireNative(t *testing.T) {
 		t.Skip("linux/amd64 cgo only")
 	}
 	if !nativecpp.NativeCPUAvailable() {
-		t.Fatal("expected libwelvet loaded")
+		t.Skip("requires the linked C++ sibling")
 	}
 }
 

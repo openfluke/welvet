@@ -189,6 +189,9 @@ func ForwardStack[T core.Numeric](s *Stack, input *core.Tensor[T]) (pre, post *c
 	if s != nil && s.Exec.Backend == core.BackendVulkan && wholeBackend(s, core.BackendVulkan) {
 		return core.VulkanForward(s, input)
 	}
+	if s != nil && s.Exec.Backend == core.BackendOpenCL && wholeBackend(s, core.BackendOpenCL) {
+		return core.OpenCLForward(s, input)
+	}
 	if s == nil || input == nil {
 		return nil, nil, fmt.Errorf("parallel: nil stack/input")
 	}
@@ -228,6 +231,9 @@ func BackwardStack[T core.Numeric](s *Stack, gradOut, input, pre *core.Tensor[T]
 	}
 	if s != nil && s.Exec.Backend == core.BackendVulkan && wholeBackend(s, core.BackendVulkan) {
 		return core.VulkanBackward(s, gradOut, input)
+	}
+	if s != nil && s.Exec.Backend == core.BackendOpenCL && wholeBackend(s, core.BackendOpenCL) {
+		return core.OpenCLBackward(s, gradOut, input)
 	}
 	_ = pre
 	if s == nil {
@@ -309,6 +315,9 @@ func ApplyGradSGDStack[T core.Numeric](s *Stack, dW *core.Tensor[T], lr float64)
 	}
 	if s != nil && s.Exec.Backend == core.BackendVulkan && wholeBackend(s, core.BackendVulkan) {
 		return core.VulkanApplySGD(s, dW, lr)
+	}
+	if s != nil && s.Exec.Backend == core.BackendOpenCL && wholeBackend(s, core.BackendOpenCL) {
+		return core.OpenCLApplySGD(s, dW, lr)
 	}
 	if s == nil {
 		return fmt.Errorf("parallel: ApplyGradSGDStack nil")

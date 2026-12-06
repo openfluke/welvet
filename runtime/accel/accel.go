@@ -1,6 +1,6 @@
 // Package accel enables optional native backends for JSON/Exec.Backend placement.
 //
-// Use Ensure before placing layers with BackendCuda / Metal / Rocm / Vulkan so
+// Use Ensure before placing layers with BackendCuda / Metal / Rocm / Vulkan / OpenCL so
 // EnableRouting owns the process-wide dispatcher. Probe reports what this host
 // can attempt. Close releases routers (optional; process exit is fine).
 package accel
@@ -15,6 +15,7 @@ import (
 	"github.com/openfluke/welvet/nativecuda"
 	"github.com/openfluke/welvet/nativemetal"
 	"github.com/openfluke/welvet/nativemlx"
+	"github.com/openfluke/welvet/nativeopencl"
 	"github.com/openfluke/welvet/nativeqnn"
 	"github.com/openfluke/welvet/nativerocm"
 	"github.com/openfluke/welvet/nativevulkan"
@@ -60,6 +61,8 @@ func Parse(name string) (core.Backend, error) {
 		return core.BackendRocm, nil
 	case "vulkan", "vk":
 		return core.BackendVulkan, nil
+	case "opencl", "open_cl":
+		return core.BackendOpenCL, nil
 	case "qnn", "hexagon", "htp":
 		return core.BackendQNN, nil
 	case "mlx":
@@ -69,7 +72,7 @@ func Parse(name string) (core.Backend, error) {
 	}
 }
 
-// Ensure installs routing (cuda/metal/rocm/vulkan) or checks availability
+// Ensure installs routing (cuda/metal/rocm/vulkan/opencl) or checks availability
 // (native_cpu / qnn / mlx). CPU tiled / SIMD / WebGPU are always OK.
 func Ensure(b core.Backend) error {
 	switch b {
@@ -83,6 +86,8 @@ func Ensure(b core.Backend) error {
 		return ensureRouter(b, func() (closer, error) { return nativerocm.EnableRouting() })
 	case core.BackendVulkan:
 		return ensureRouter(b, func() (closer, error) { return nativevulkan.EnableRouting() })
+	case core.BackendOpenCL:
+		return ensureRouter(b, func() (closer, error) { return nativeopencl.EnableRouting() })
 	case core.BackendNativeCPU:
 		if core.PreferNativeCPU() != core.BackendNativeCPU {
 			return fmt.Errorf("accel: native_cpu unavailable (libwelvet not loaded)")
@@ -140,6 +145,7 @@ func Probe() []Info {
 		probeRouted("metal", core.BackendMetal, nativemetal.LibraryPresent, "darwin arm64 + libwelvet_metal"),
 		probeRouted("rocm", core.BackendRocm, nativerocm.LibraryPresent, "linux amd64 + libwelvet_rocm + ROCm"),
 		probeRouted("vulkan", core.BackendVulkan, nativevulkan.LibraryPresent, "linux amd64 + libwelvet_vulkan"),
+		probeRouted("opencl", core.BackendOpenCL, nativeopencl.LibraryPresent, "Linux amd64 or Android 386/amd64/arm64; GPU checked on first mount"),
 		{
 			ID: "qnn", Backend: int(core.BackendQNN), Available: nativeqnn.Available(),
 			Routing: "sync", Note: "needs SyncToQNN before forward (windows/android arm64)",
@@ -175,6 +181,9 @@ func probeRouted(id string, b core.Backend, libOK func() bool, platform string) 
 		info.Available = runtime.GOOS == "darwin" && runtime.GOARCH == "arm64"
 	case core.BackendRocm, core.BackendVulkan:
 		info.Available = runtime.GOOS == "linux" && runtime.GOARCH == "amd64"
+	case core.BackendOpenCL:
+		info.Available = (runtime.GOOS == "linux" && runtime.GOARCH == "amd64") ||
+			(runtime.GOOS == "android" && (runtime.GOARCH == "386" || runtime.GOARCH == "amd64" || runtime.GOARCH == "arm64"))
 	default:
 		info.Available = true
 	}
