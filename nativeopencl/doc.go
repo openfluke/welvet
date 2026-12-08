@@ -9,8 +9,8 @@
 //
 // libwelvet_opencl.so can be provided via Options.LibraryPath,
 // WELVET_OPENCL_LIBRARY, beside the executable, or in native/opencl under its
-// platform directory (linux_x86_64, android_x86, android_x86_64, or
-// android_arm64-v8a). The native library and its OpenCL loader dependency must
+// platform directory (linux_x86_64, windows_arm64, android_x86, android_x86_64,
+// or android_arm64-v8a). The native library and its OpenCL loader dependency must
 // both be accessible to the process, including its linker namespace on Android.
 //
 // Activation and gradient tensors use Float32 on the ABI, independently of

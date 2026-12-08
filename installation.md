@@ -1,9 +1,9 @@
 # Welvet installation
 
 How to install Go Welvet and optionally enable native acceleration. The current
-release target is **v1.7.2** (QAIRT-built Android QNN HTP artifact; welvet.qnn
-**1.1.0** Windows ARM64 + Android arm64; OpenCL **0.79** through `nativeopencl`,
-including **windows/arm64**; Apple MLX **1.0.0** through `nativemlx`;
+release target is **v1.8.1** (Windows ARM64 OpenCL artifact + install guide; welvet.opencl
+**0.79**; QAIRT Android QNN HTP artifact; welvet.qnn **1.1.0** Windows ARM64 + Android arm64;
+Apple MLX **1.0.0** through `nativemlx`;
 Vulkan **0.79.1** through `nativevulkan`, including Android arm64/x86_64
 artifacts; ROCm **0.79** through `nativerocm`; CUDA **0.79** through `nativecuda`;
 Metal remains **0.71**). Publication/tagging is separate from this working-tree
@@ -40,7 +40,7 @@ The long sections below mostly exist for level 2 (per-OS cgo walkthroughs) and l
 | Install | Purpose |
 | --- | --- |
 | **Go 1.22.5+** ([go.dev/dl](https://go.dev/dl/)) matching your `GOOS`/`GOARCH` | Build and run Welvet |
-| **Module** | `go get github.com/openfluke/welvet@v1.7.2` then `go mod tidy` |
+| **Module** | `go get github.com/openfluke/welvet@v1.8.1` then `go mod tidy` |
 
 No C compiler or `native/` libraries are required if you stay on the default Go backends:
 
@@ -79,16 +79,16 @@ You do **not** install these unless your app calls `accel.Ensure(...)`, placemen
 
 Integration guides: `native/<backend>/README.md`. Parity tests live in sibling [w2a](https://github.com/openfluke/w2a); they are not required to consume Welvet in your application.
 
-Once v1.7.2 is published, pin the module (any OS):
+Once v1.8.1 is published, pin the module (any OS):
 
 ```bash
-go get github.com/openfluke/welvet@v1.7.2
+go get github.com/openfluke/welvet@v1.8.1
 ```
 
 The existing platform walkthroughs below retain their validated **v1.2.0**
 pins and test history. When using another version, update both the module pin
 and any module-cache library paths together. Those historical walkthroughs are
-not new v1.7.2 platform sign-offs. Ordinary use has no Apple MLX, Metal,
+not new v1.8.1 platform sign-offs. Ordinary use has no Apple MLX, Metal,
 NVIDIA, AMD, Vulkan, OpenCL, or QNN requirement until you explicitly select that backend.
 
 ### Optional Apple MLX in v1.7.0+
@@ -183,7 +183,7 @@ checkout:
 go run -tags welvet_metal ./cmd/welvet-metal-example -save trained.entity
 ```
 
-### Optional OpenCL in v1.7.x
+### Optional OpenCL in v1.8.x
 
 Packaged libraries (engine **0.79**, model ABI **1**):
 
@@ -207,7 +207,7 @@ cd ../welvet.opencl && bash scripts/build_native.sh all --install-go   # Linux/A
 cd ../welvet.opencl && ./scripts/build_windows_arm64.ps1 -InstallGo      # Windows arm64
 ```
 
-### Optional Qualcomm QNN (Hexagon) in v1.7.x
+### Optional Qualcomm QNN (Hexagon) in v1.8.x
 
 Packaged libraries (welvet.qnn **1.1.0**):
 

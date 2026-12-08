@@ -4,7 +4,7 @@
 
 | | |
 |--|--|
-| **Version** | **v1.8.0** |
+| **Version** | **v1.8.1** |
 | **Release state** | Prepared in this checkout; publishing/tagging is separate |
 | **Scorecard** | **100 / 100** pts (engine board — see [Version scorecard](#version-scorecard)) |
 | **NativeCPU** | welvet.cpp **0.67** (`nativecpp`) |
@@ -14,11 +14,13 @@
 | **NVIDIA CUDA GPU** | welvet.cuda **0.79**, model ABI **1** (`nativecuda` · Linux/Windows amd64) |
 | **AMD ROCm GPU** | welvet.rocm **0.79**, model ABI **1** (`nativerocm` · Linux x86_64; **GPU compute untested** on non-HSA hosts) |
 | **Vulkan GPU** | welvet.vulkan **0.79.1**, model ABI **1** (`nativevulkan` · Linux x86_64 + Android arm64/x86_64) |
-| **OpenCL GPU** | welvet.opencl **0.79**, model ABI **1** (`nativeopencl` · Linux x86_64 + Android x86/x86_64/arm64-v8a) |
+| **OpenCL GPU** | welvet.opencl **0.79**, model ABI **1** (`nativeopencl` · Linux x86_64 · **Windows ARM64** · Android x86/x86_64/arm64-v8a) |
 
-Engine board remains **100/100**. **v1.8.0** adds the optional
+Engine board remains **100/100**. **v1.8.1** patches OpenCL on **Windows ARM64**
+(bundled `libwelvet_opencl.dll`, `nativeopencl` cgo, `accel` probe) and expands
+[cross-platform installation](installation.md). **v1.8.0** added the optional
 [OpenCL GPU binding](native/opencl/README.md) with model sessions and execution
-placement. **v1.7.4** is a docs patch: root `doc.go`
+placement on Linux/Android. **v1.7.4** is a docs patch: root `doc.go`
 (`package welvet`) so pkg.go.dev indexes the module for AI / neural-network
 search. **v1.7.3** adds `runtime/accel` (CABI/Python backend Ensure/Probe for
 cuda·metal·rocm·vulkan·…). **v1.7.2** patched the Android QNN artifact to a
@@ -104,12 +106,12 @@ Remaining work: [`docs/loom_2_welvet_todolist.md`](../docs/loom_2_welvet_todolis
 | `native/cuda/`, `nativecuda` | NVIDIA CUDA model-session ABI; explicit `SyncToGo`, packaged `.so` / `.dll` |
 | `native/rocm/`, `nativerocm` | AMD ROCm / HIP model-session ABI; explicit `SyncToGo`, packaged `.so` |
 | `native/vulkan/`, `nativevulkan` | Vulkan model-session ABI; explicit `SyncToGo`, packaged Linux `.so` |
-| `native/opencl/`, `nativeopencl` | OpenCL model-session ABI, GPU-only JSON placement, and packaged Linux and Android `.so` files |
+| `native/opencl/`, `nativeopencl` | OpenCL model-session ABI, GPU-only JSON placement; Linux/Android `.so` + Windows ARM64 `.dll` |
 | `native/qnn/`, `nativeqnn` | welvet.qnn Hexagon HTP C ABI (`BackendQNN`, user `SyncToQNN` / `SyncFromQNN`) |
 | `w2a/`, `tools/` | harness (not engine) |
 
 
-**Status: v1.8.0 release target.** Go's engine board remains **100/100**.
+**Status: v1.8.1 release target.** Go's engine board remains **100/100**.
 `nativeopencl` loads **welvet.opencl 0.79** for opt-in sessions or `BackendOpenCL`
 placement. See [OpenCL installation and device requirements](native/opencl/README.md).
 `nativemlx` loads bundled **welvet.mlx 1.0.0** (`native/mlx/darwin_arm64`),
@@ -135,7 +137,7 @@ version-file update.
 
 ## Version scorecard
 
-**Formula:** `version = 0.{round(earned)}` until 100 → **v1.0**. After v1.0, **patch** = bugfix / platform artifact; **minor** = real capability such as a new backend binding. Weights sum to **100**. The current release target is **v1.8.0** for OpenCL GPU support. See [version history](VERSIONING.md).
+**Formula:** `version = 0.{round(earned)}` until 100 → **v1.0**. After v1.0, **patch** = bugfix / platform artifact; **minor** = real capability such as a new backend binding. Weights sum to **100**. The current release target is **v1.8.1** (OpenCL + install docs patch). See [version history](VERSIONING.md).
 
 | # | Section | Wt | How scored today | Earned |
 |--:|---------|---:|------------------|-------:|
@@ -190,7 +192,7 @@ Status rollup — version points live in the [scorecard](#version-scorecard) onl
 | `nativecuda` + welvet.cuda **0.79** — explicit model sessions and weight return | ✅ off-board; supported baseline contracts |
 | Full v1 matrix (every cell peak-fused, no host ALU) | 🚧 (peak fused ✅; nested Sequential/Residual still open) |
 
-### What Go Welvet can do now (v1.8.0)
+### What Go Welvet can do now (v1.8.1)
 
 | Path | Backend | What |
 |------|---------|------|
@@ -201,7 +203,7 @@ Status rollup — version points live in the [scorecard](#version-scorecard) onl
 | **Apple GPU** | `nativemetal.Mount(model)` → `Forward` / `TrainMSE` → `SyncToGo` | Explicit Metal sessions; macOS Apple silicon, Go/cgo; [usage](native/metal/README.md) |
 | **Apple MLX** | `BackendMLX` + `SyncToMLX` / `SyncFromMLX` (`PreferMLX`) | Forward-only Dense/norms/Softmax/Sequential (+ capped siblings); macOS Apple silicon + libmlx; [usage](native/mlx/README.md) |
 | **NVIDIA GPU** | `nativecuda.Mount(model)` → `Forward` / `TrainMSE` → `SyncToGo` | Explicit CUDA sessions; Linux/Windows amd64 + NVIDIA runtime; [usage](native/cuda/README.md) |
-| **OpenCL GPU** | `nativeopencl.Mount(model)` or `accel.Ensure(core.BackendOpenCL)` + placement | Linux amd64 or Android with an accessible vendor GPU driver; no CPU fallback; [usage](native/opencl/README.md) |
+| **OpenCL GPU** | `nativeopencl.Mount(model)` or `accel.Ensure(core.BackendOpenCL)` + placement | Linux amd64, **Windows ARM64**, or Android with an accessible vendor GPU driver; no CPU fallback; [usage](native/opencl/README.md) |
 | **Hexagon NPU** | `BackendQNN` + `SyncToQNN` / `SyncFromQNN` | Dense prepare+exec; Softmax/RMS/LN/CNN/ConvT/Emb/Residual/SwiGLU/MHA/LSTM online; layer×dtype caps via `LayerSupported` |
 
 User owns sync — no silent offload. Caps reject unsupported layer×dtype on mount. Headline NPU time is DLL `graphExecute`; Go→NPU call includes cgo/pack (and graph build for online layers).
@@ -239,13 +241,13 @@ Accel SDKs stay in **separate repos** (no cross-vendor contamination). Go only g
 | **welvet.cuda** | NVIDIA GPU + model-session C ABI | Linux x86_64 + Windows amd64 | **0.79**, ABI **1** |
 | **welvet.rocm** | AMD GPU (HIP) + model-session C ABI | Linux x86_64 | **0.79**, ABI **1** |
 | **welvet.vulkan** | Vulkan GPU + model-session C ABI | Linux x86_64 · Android arm64/x86_64 | **0.79.1**, ABI **1** |
-| **welvet.opencl** | OpenCL GPU + model-session C ABI | Linux x86_64 · Android x86/x86_64/arm64-v8a | **0.79**, ABI **1** |
+| **welvet.opencl** | OpenCL GPU + model-session C ABI | Linux x86_64 · **Windows ARM64** · Android x86/x86_64/arm64-v8a | **0.79**, ABI **1** |
 | welvet.xpu / welvet.intel_gpu | Intel GPU | Windows + Linux | planned |
 | welvet.intel_npu | Intel NPU | Windows + Linux | planned |
 | **welvet.cpp** | CPU + C ABI (Go-parity board) | Linux / Windows / macOS / Android / iOS | **0.67** |
 | **welvet.metal** | Apple Metal GPU + model-session C ABI | macOS Apple silicon | **0.71**, ABI **1** |
 | **welvet.mlx** | Apple MLX forward-only GPU + C ABI | macOS Apple silicon | **1.0.0** |
-| **welvet** (Go) | Engine + bindings | all | **v1.8.0** target |
+| **welvet** (Go) | Engine + bindings | all | **v1.8.1** target |
 
 Policy: Go **minor** bumps when a new optional native binding ships; **patch** refreshes artifacts/pins. Backend versions stay independent: welvet.cuda / welvet.rocm / welvet.vulkan tag from their own 100-pt boards (**0.79**); welvet.metal is **0.71**; welvet.mlx is **1.0.0**; welvet.qnn uses its documented vendor release gates.
 

@@ -165,9 +165,13 @@ Pure Go AI engine — scorecard **@EARNED@/100** → **@VERSION@**.
 go get github.com/openfluke/welvet@@VERSION@
 ```
 
-### What's new in v1.8.0
-- **OpenCL GPU integration** through `nativeopencl`: explicit model sessions and opt-in JSON/Exec.Backend routing, with no CPU fallback.
-- Bundled **welvet.opencl 0.79** (model ABI **1**) for Linux x86_64 and Android x86/x86_64/arm64-v8a. Android OpenCL needs an accessible vendor GPU driver.
+### What's new in v1.8.1
+- **Windows ARM64 OpenCL**: bundled `native/opencl/windows_arm64/libwelvet_opencl.dll`, `nativeopencl` cgo on `windows/arm64`, and `accel` OpenCL availability on Snapdragon-class hosts.
+- **[installation.md](installation.md)**: cross-platform “install with Go” reference, effort tiers, OpenCL/QNN sections, Intel Mac note.
+
+### From v1.8.0
+- Minor: **OpenCL GPU integration** through `nativeopencl` — explicit model sessions and opt-in JSON/Exec.Backend routing, no CPU fallback.
+- Bundled **welvet.opencl 0.79** (model ABI **1**) for Linux x86_64 and Android x86/x86_64/arm64-v8a.
 - `-tags welvet_opencl` disables the linked CPU sibling binding.
 
 ### From v1.7.4
