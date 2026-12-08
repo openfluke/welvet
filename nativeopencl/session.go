@@ -46,7 +46,12 @@ type Session struct {
 	binding binding
 }
 
-const libraryName = "libwelvet_opencl.so"
+func libraryName(goos string) string {
+	if goos == "windows" {
+		return "libwelvet_opencl.dll"
+	}
+	return "libwelvet_opencl.so"
+}
 
 func artifactDir(goos, goarch string) string {
 	switch {
@@ -58,6 +63,8 @@ func artifactDir(goos, goarch string) string {
 		return "android_x86_64"
 	case goos == "android" && goarch == "arm64":
 		return "android_arm64-v8a"
+	case goos == "windows" && goarch == "arm64":
+		return "windows_arm64"
 	default:
 		return ""
 	}
@@ -70,21 +77,22 @@ func DefaultLibraryPath() string {
 	if p := os.Getenv("WELVET_OPENCL_LIBRARY"); p != "" {
 		return p
 	}
+	name := libraryName(runtime.GOOS)
 	if exe, err := os.Executable(); err == nil {
-		p := filepath.Join(filepath.Dir(exe), libraryName)
+		p := filepath.Join(filepath.Dir(exe), name)
 		if isLibraryFile(p) {
 			return p
 		}
 	}
 	if dir := artifactDir(runtime.GOOS, runtime.GOARCH); dir != "" {
 		if _, file, _, ok := runtime.Caller(0); ok {
-			p := filepath.Join(filepath.Dir(file), "..", "native", "opencl", dir, libraryName)
+			p := filepath.Join(filepath.Dir(file), "..", "native", "opencl", dir, name)
 			if isLibraryFile(p) {
 				return p
 			}
 		}
 	}
-	return libraryName
+	return libraryName(runtime.GOOS)
 }
 
 func isLibraryFile(path string) bool {
@@ -143,7 +151,7 @@ func mountDescriptor(opts Options, payload []byte, b binding) (*Session, error) 
 	return s, nil
 }
 
-var errUnsupported = fmt.Errorf("nativeopencl: requires cgo on Linux amd64 or Android 386, amd64, or arm64")
+var errUnsupported = fmt.Errorf("nativeopencl: requires cgo on Linux amd64, Windows arm64, or Android 386, amd64, or arm64")
 var errClosed = fmt.Errorf("nativeopencl: session is closed")
 
 // Version reports the mounted library version, or "" for a closed session.

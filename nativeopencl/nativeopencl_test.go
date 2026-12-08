@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -54,13 +55,14 @@ func TestArtifactLayout(t *testing.T) {
 		{"android", "amd64", "android_x86_64"},
 		{"android", "arm64", "android_arm64-v8a"},
 		{"android", "arm", ""},
+		{"windows", "arm64", "windows_arm64"},
 		{"windows", "amd64", ""},
 	} {
 		if got := artifactDir(tt.os, tt.arch); got != tt.want {
 			t.Errorf("%s/%s: directory %q, want %q", tt.os, tt.arch, got, tt.want)
 		}
 	}
-	path := filepath.Join(t.TempDir(), libraryName)
+	path := filepath.Join(t.TempDir(), libraryName(runtime.GOOS))
 	t.Setenv("WELVET_OPENCL_LIBRARY", path)
 	if got := DefaultLibraryPath(); got != path || LibraryPresent() {
 		t.Fatalf("library resolution = %q, present = %t", got, LibraryPresent())
@@ -75,7 +77,7 @@ func TestArtifactLayout(t *testing.T) {
 
 func TestMissingLibraryNeverFallsBack(t *testing.T) {
 	l := newDense(t, 2, core.DTypeFloat32)
-	path := filepath.Join(t.TempDir(), libraryName)
+	path := filepath.Join(t.TempDir(), libraryName(runtime.GOOS))
 	opts := Options{LibraryPath: path}
 	if s, err := Mount(l, opts); s != nil || err == nil {
 		t.Fatalf("Mount = (%v, %v), want a load error", s, err)

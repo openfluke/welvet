@@ -1,4 +1,4 @@
-//go:build !(cgo && ((linux && amd64) || (android && (386 || amd64 || arm64))))
+//go:build !(cgo && (((linux && amd64) || (android && (386 || amd64 || arm64))) || (windows && (amd64 || arm64))))
 
 package nativeopencl
 

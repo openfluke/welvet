@@ -1,5 +1,5 @@
 // Package nativeopencl binds the independent GPU-only Welvet OpenCL runtime
-// on Linux amd64 and Android 386, amd64, and arm64 with cgo.
+// on Linux amd64, Windows arm64, and Android 386, amd64, and arm64 with cgo.
 //
 // Mount owns a copy of the supplied model. Use Session.Forward and
 // Session.TrainMSE to execute it, then Session.SyncToGo before saving or

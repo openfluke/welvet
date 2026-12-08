@@ -145,7 +145,7 @@ func Probe() []Info {
 		probeRouted("metal", core.BackendMetal, nativemetal.LibraryPresent, "darwin arm64 + libwelvet_metal"),
 		probeRouted("rocm", core.BackendRocm, nativerocm.LibraryPresent, "linux amd64 + libwelvet_rocm + ROCm"),
 		probeRouted("vulkan", core.BackendVulkan, nativevulkan.LibraryPresent, "linux amd64 + libwelvet_vulkan"),
-		probeRouted("opencl", core.BackendOpenCL, nativeopencl.LibraryPresent, "Linux amd64 or Android 386/amd64/arm64; GPU checked on first mount"),
+		probeRouted("opencl", core.BackendOpenCL, nativeopencl.LibraryPresent, "linux amd64, windows arm64, or android 386/amd64/arm64; GPU checked on first mount"),
 		{
 			ID: "qnn", Backend: int(core.BackendQNN), Available: nativeqnn.Available(),
 			Routing: "sync", Note: "needs SyncToQNN before forward (windows/android arm64)",
@@ -183,6 +183,7 @@ func probeRouted(id string, b core.Backend, libOK func() bool, platform string) 
 		info.Available = runtime.GOOS == "linux" && runtime.GOARCH == "amd64"
 	case core.BackendOpenCL:
 		info.Available = (runtime.GOOS == "linux" && runtime.GOARCH == "amd64") ||
+			(runtime.GOOS == "windows" && runtime.GOARCH == "arm64") ||
 			(runtime.GOOS == "android" && (runtime.GOARCH == "386" || runtime.GOARCH == "amd64" || runtime.GOARCH == "arm64"))
 	default:
 		info.Available = true

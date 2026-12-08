@@ -1,4 +1,4 @@
-//go:build cgo && ((windows && arm64) || (android && arm64))
+//go:build cgo && !welvet_opencl && ((windows && arm64) || (android && arm64))
 
 package nativeqnn
 
