@@ -1,4 +1,4 @@
-//go:build cgo && darwin && arm64 && !ios
+//go:build cgo && darwin && arm64 && !ios && !nowelvetmlx
 
 package nativemlx
 
