@@ -65,6 +65,8 @@ func artifactDir(goos, goarch string) string {
 		return "android_arm64-v8a"
 	case goos == "windows" && goarch == "arm64":
 		return "windows_arm64"
+	case goos == "windows" && goarch == "amd64":
+		return "windows_amd64"
 	default:
 		return ""
 	}
@@ -151,7 +153,7 @@ func mountDescriptor(opts Options, payload []byte, b binding) (*Session, error) 
 	return s, nil
 }
 
-var errUnsupported = fmt.Errorf("nativeopencl: requires cgo on Linux amd64, Windows arm64, or Android 386, amd64, or arm64")
+var errUnsupported = fmt.Errorf("nativeopencl: requires cgo on Linux amd64, Windows amd64/arm64, or Android 386, amd64, or arm64")
 var errClosed = fmt.Errorf("nativeopencl: session is closed")
 
 // Version reports the mounted library version, or "" for a closed session.

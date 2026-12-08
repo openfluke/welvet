@@ -56,7 +56,7 @@ func TestArtifactLayout(t *testing.T) {
 		{"android", "arm64", "android_arm64-v8a"},
 		{"android", "arm", ""},
 		{"windows", "arm64", "windows_arm64"},
-		{"windows", "amd64", ""},
+		{"windows", "amd64", "windows_amd64"},
 	} {
 		if got := artifactDir(tt.os, tt.arch); got != tt.want {
 			t.Errorf("%s/%s: directory %q, want %q", tt.os, tt.arch, got, tt.want)
