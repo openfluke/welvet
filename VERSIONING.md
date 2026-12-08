@@ -2,14 +2,14 @@
 
 | Component | Tag now | Role |
 |-----------|---------|------|
-| **welvet** (Go) | **v1.8.1** (next release target) | Engine + `nativecpp` / `nativeqnn` / `nativemetal` / `nativecuda` / `nativerocm` / `nativevulkan` / `nativemlx` / `nativeopencl` bindings · scorecard **100/100** |
+| **welvet** (Go) | **v1.8.2** (next release target) | Engine + `nativecpp` / `nativeqnn` / `nativemetal` / `nativecuda` / `nativerocm` / `nativevulkan` / `nativemlx` / `nativeopencl` bindings · scorecard **100/100** |
 | **welvet.cpp** | **0.67** | CPU + C ABI — **same 100-pt board as Go**; `0.{round(earned)}` until 1.0 |
 | **welvet.metal** | **0.71**, ABI **1** | Independent Apple Metal backend; `@autoreleasepool` OOM drain (+ 0.70 Mesh* / 0.69 View) |
 | **welvet.mlx** | **1.0.0** | Independent Apple MLX forward-only GPU backend (libmlx / Metal; no CPU fallback) |
 | **welvet.cuda** | **0.79**, ABI **1** | Independent NVIDIA CUDA backend; train modes through StepTweenSplitSparse |
 | **welvet.rocm** | **0.79**, ABI **1** | Independent AMD ROCm / HIP backend; same train ladder as cuda (**GPU compute untested** on Polaris/Picasso hosts) |
 | **welvet.vulkan** | **0.79.1**, ABI **1** | Independent Vulkan compute backend; train ladder through StepTweenSplitSparse (Linux x86_64 + Android arm64/x86_64) |
-| **welvet.opencl** | **0.79**, ABI **1** | Independent GPU-only OpenCL backend (Linux x86_64 + Windows ARM64 + Android x86/x86_64/arm64-v8a) |
+| **welvet.opencl** | **0.79**, ABI **1** | Independent GPU-only OpenCL backend (Linux x86_64 + Windows amd64/ARM64 + Android x86/x86_64/arm64-v8a) |
 | **welvet.qnn** | **1.1.0** | Qualcomm Hexagon HTP (Windows ARM64 + Android arm64; sibling; not on Go/cpp engine boards) |
 
 ## welvet.cpp vs Go
@@ -140,7 +140,14 @@ wire `nativeopencl` cgo on `windows/arm64`, include **windows/arm64** in `runtim
 and expand [installation.md](installation.md) (cross-platform Go install, optional-backend matrix,
 Intel Mac note). Pin still **welvet.opencl 0.79**. Engine board and other native pins unchanged.
 
+## Go v1.8.1 → v1.8.2
+
+**v1.8.2** is a patch: ship **Windows amd64** OpenCL (`native/opencl/windows_amd64/libwelvet_opencl.dll`),
+resolve that artifact from `nativeopencl` on `windows/amd64`, and include **windows/amd64** in
+`runtime/accel` OpenCL probe. Pin still **welvet.opencl 0.79**. Engine board and other native pins
+unchanged.
+
 This is the release target prepared in the working tree. Updating these files
 does not create a Git tag, push commits, publish a GitHub release or make
-`go get ...@v1.8.1` available. `release.sh` reads the README version when a
+`go get ...@v1.8.2` available. `release.sh` reads the README version when a
 separate publication is requested.

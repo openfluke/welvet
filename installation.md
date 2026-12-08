@@ -1,7 +1,7 @@
 # Welvet installation
 
 How to install Go Welvet and optionally enable native acceleration. The current
-release target is **v1.8.1** (Windows ARM64 OpenCL artifact + install guide; welvet.opencl
+release target is **v1.8.2** (Windows amd64 OpenCL artifact; Windows ARM64 OpenCL + install guide; welvet.opencl
 **0.79**; QAIRT Android QNN HTP artifact; welvet.qnn **1.1.0** Windows ARM64 + Android arm64;
 Apple MLX **1.0.0** through `nativemlx`;
 Vulkan **0.79.1** through `nativevulkan`, including Android arm64/x86_64
@@ -40,7 +40,7 @@ The long sections below mostly exist for level 2 (per-OS cgo walkthroughs) and l
 | Install | Purpose |
 | --- | --- |
 | **Go 1.22.5+** ([go.dev/dl](https://go.dev/dl/)) matching your `GOOS`/`GOARCH` | Build and run Welvet |
-| **Module** | `go get github.com/openfluke/welvet@v1.8.1` then `go mod tidy` |
+| **Module** | `go get github.com/openfluke/welvet@v1.8.2` then `go mod tidy` |
 
 No C compiler or `native/` libraries are required if you stay on the default Go backends:
 
@@ -71,7 +71,7 @@ You do **not** install these unless your app calls `accel.Ensure(...)`, placemen
 | **CUDA** | `nativecuda` | `welvet_cuda` | `linux_x86_64`, `windows_amd64` | NVIDIA driver + CUDA |
 | **ROCm** | `nativerocm` | `welvet_rocm` | `linux_x86_64` (+ optional Windows artifact) | AMDGPU + ROCm/HIP |
 | **Vulkan** | `nativevulkan` | `welvet_vulkan` | `linux_x86_64`, `android_*` | Vulkan loader + GPU |
-| **OpenCL** | `nativeopencl` | `welvet_opencl` | `linux_x86_64`, `windows_arm64`, `android_*` | OpenCL ICD + GPU driver |
+| **OpenCL** | `nativeopencl` | `welvet_opencl` | `linux_x86_64`, `windows_amd64`, `windows_arm64`, `android_*` | OpenCL ICD + GPU driver |
 | **Metal** | `nativemetal` | `welvet_metal` | `darwin_arm64` | Apple GPU (Apple Silicon) |
 | **MLX** | `nativemlx` | (caps at runtime) | `darwin_arm64` | Homebrew **mlx** / `libmlx` |
 | **QNN (Hexagon)** | `nativeqnn` | — | `windows_arm64`, `android_arm64` | Qualcomm **QAIRT** + HTP skels |
@@ -79,16 +79,16 @@ You do **not** install these unless your app calls `accel.Ensure(...)`, placemen
 
 Integration guides: `native/<backend>/README.md`. Parity tests live in sibling [w2a](https://github.com/openfluke/w2a); they are not required to consume Welvet in your application.
 
-Once v1.8.1 is published, pin the module (any OS):
+Once v1.8.2 is published, pin the module (any OS):
 
 ```bash
-go get github.com/openfluke/welvet@v1.8.1
+go get github.com/openfluke/welvet@v1.8.2
 ```
 
 The existing platform walkthroughs below retain their validated **v1.2.0**
 pins and test history. When using another version, update both the module pin
 and any module-cache library paths together. Those historical walkthroughs are
-not new v1.8.1 platform sign-offs. Ordinary use has no Apple MLX, Metal,
+not new v1.8.2 platform sign-offs. Ordinary use has no Apple MLX, Metal,
 NVIDIA, AMD, Vulkan, OpenCL, or QNN requirement until you explicitly select that backend.
 
 ### Optional Apple MLX in v1.7.0+
@@ -190,6 +190,7 @@ Packaged libraries (engine **0.79**, model ABI **1**):
 | Artifact | Platform |
 |----------|----------|
 | `native/opencl/linux_x86_64/libwelvet_opencl.so` | Linux x86_64 |
+| `native/opencl/windows_amd64/libwelvet_opencl.dll` | Windows amd64 (desktop NVIDIA/AMD/Intel OpenCL) |
 | `native/opencl/windows_arm64/libwelvet_opencl.dll` | Windows ARM64 (e.g. Adreno OpenCL) |
 | `native/opencl/android_arm64-v8a/`, `android_x86/`, `android_x86_64/` | Android API 28+ |
 
@@ -197,7 +198,7 @@ Use `accel.Ensure(core.BackendOpenCL)`, placement, or `nativeopencl.Mount(model)
 call `SyncToGo()` before Go saving. Build OpenCL-only applications with
 `-tags welvet_opencl`; Go/cgo and a vendor OpenCL stack are required. Set
 `WELVET_OPENCL_LIBRARY` when the DLL/so is not beside the executable. On
-Windows arm64, use the same llvm-mingw cgo setup as `nativecpp`; ship mingw
+Windows, use the same llvm-mingw cgo setup as `nativecpp`; ship mingw
 runtime DLLs next to `libwelvet_opencl.dll` when needed.
 
 See [the OpenCL integration guide](native/opencl/README.md). Rebuild/install:
@@ -205,6 +206,7 @@ See [the OpenCL integration guide](native/opencl/README.md). Rebuild/install:
 ```sh
 cd ../welvet.opencl && bash scripts/build_native.sh all --install-go   # Linux/Android
 cd ../welvet.opencl && ./scripts/build_windows_arm64.ps1 -InstallGo      # Windows arm64
+# Windows amd64: see native/opencl/windows_amd64/README.md (llvm-mingw x86_64 + CMake/Ninja)
 ```
 
 ### Optional Qualcomm QNN (Hexagon) in v1.8.x
@@ -620,7 +622,7 @@ Welvet runs on **`BackendCPUTiled`** (and other Go backends). NativeCPU simply s
 | Windows `0xc0000135` / missing DLL | Put `native/cpp/windows_*` **and** llvm-mingw `bin` on `PATH`, or copy DLLs next to the exe. |
 | Linux/mac: `libwelvet.so` / `.dylib` not found at runtime | Broken rpath after relocating the binary; set `LD_LIBRARY_PATH` / `DYLD_LIBRARY_PATH` or ship the lib beside the binary. |
 | WebGPU types undefined | Often cgo off — enable cgo and a working C toolchain (especially Windows ARM64). |
-| OpenCL / QNN DLL not found (Windows arm64) | `PATH` or `WELVET_OPENCL_LIBRARY`; ship `libwelvet_opencl.dll` / `libwelvet_qnn.dll` + llvm-mingw runtimes beside the exe. |
+| OpenCL / QNN DLL not found (Windows) | `PATH` or `WELVET_OPENCL_LIBRARY`; ship `libwelvet_opencl.dll` / `libwelvet_qnn.dll` + llvm-mingw runtimes beside the exe (`windows_amd64` or `windows_arm64`). |
 | OpenCL `.so` glibc mismatch (Linux) | Rebuild on target distro per `native/opencl/README.md` or set `WELVET_OPENCL_LIBRARY`. |
 
 More detail per artifact: `native/cpp/README.md` and each `native/<backend>/README.md`.

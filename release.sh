@@ -165,7 +165,11 @@ Pure Go AI engine — scorecard **@EARNED@/100** → **@VERSION@**.
 go get github.com/openfluke/welvet@@VERSION@
 ```
 
-### What's new in v1.8.1
+### What's new in v1.8.2
+- **Windows amd64 OpenCL**: bundled `native/opencl/windows_amd64/libwelvet_opencl.dll`, `nativeopencl` artifact discovery on `windows/amd64`, and `accel` OpenCL probe for desktop GPUs.
+- Pin remains **welvet.opencl 0.79** (model ABI **1**).
+
+### From v1.8.1
 - **Windows ARM64 OpenCL**: bundled `native/opencl/windows_arm64/libwelvet_opencl.dll`, `nativeopencl` cgo on `windows/arm64`, and `accel` OpenCL availability on Snapdragon-class hosts.
 - **[installation.md](installation.md)**: cross-platform “install with Go” reference, effort tiers, OpenCL/QNN sections, Intel Mac note.
 
